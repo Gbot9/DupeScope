@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DupeScope — find duplicate files in seconds (Windows)</title>
+<meta name="description" content="Free portable Windows duplicate-file finder. Byte-exact matching, Recycle Bin safety, JSON/CSV output. 10 MB, no installer, no telemetry.">
+<meta property="og:title" content="DupeScope — find duplicate files in seconds">
+<meta property="og:description" content="Free portable duplicate-file finder for Windows: byte-exact, Recycle Bin safe, scriptable.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Gbot9/DupeScope/main/docs/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --ink:#0f172a; --ink2:#1b2b40; --paper:#f6f7f9; --card:#ffffff;
+    --muted:#64748b; --accent:#0e7490; --accent2:#22d3ee; --danger:#b91c1c;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink)}
+  a{color:var(--accent)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(160deg,var(--ink) 0%,#16303f 100%);color:#fff;padding:56px 0 44px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{width:56px;height:56px;border-radius:12px}
+  h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:18px 0 10px;letter-spacing:-.02em}
+  .lede{font-size:clamp(16px,2vw,20px);color:#c7d5e2;max-width:640px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+       font-weight:600;padding:14px 22px;border-radius:10px;transition:.15s background}
+  .btn:hover{background:#155e75}
+  .btn.ghost{background:transparent;border:1px solid #49617a;color:#dbe7f3}
+  .btn.ghost:hover{background:#1d3a4c}
+  .meta{margin-top:16px;font-size:13px;color:#8fa6b8}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:40px 0}
+  .card{background:var(--card);border:1px solid #e5e9f0;border-radius:var(--radius);padding:20px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  section{padding:8px 0 28px}
+  h2{font-size:24px;letter-spacing:-.01em;margin:36px 0 14px}
+  .shot{width:100%;border-radius:var(--radius);border:1px solid #dbe3ec;box-shadow:0 18px 40px -22px rgba(15,23,42,.45)}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);
+        border:1px solid #e5e9f0;border-radius:var(--radius);overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #eef2f7}
+  th{background:#eef2f7;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#475569}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  code,pre{font-family:"Cascadia Mono",Consolas,monospace;font-size:13px}
+  pre{background:var(--ink);color:#dbe7f3;padding:16px;border-radius:12px;overflow:auto}
+  .danger{color:var(--danger);font-weight:600}
+  footer{color:var(--muted);font-size:13px;padding:40px 0 60px;border-top:1px solid #e5e9f0;margin-top:40px}
+  .pill{display:inline-block;background:#e0f2fe;color:#075985;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="icon.png" alt="DupeScope icon">
+      <strong style="font-size:18px">DupeScope</strong>
+      <span class="pill">v1.0.0</span>
+    </div>
+    <h1>Your drive is 30% the same file.<br>Find it in seconds.</h1>
+    <p class="lede">A 10 MB portable duplicate-file finder for Windows. Byte-exact matching,
+      Recycle Bin safety, JSON/CSV output for scripts. No installer, no account, no telemetry.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/Gbot9/DupeScope/releases/latest">Download for Windows</a>
+      <a class="btn ghost" href="https://github.com/Gbot9/DupeScope">View source (MIT)</a>
+    </div>
+    <p class="meta">Windows 10/11 x64 · 10.03 MB · unsigned (SHA256 in the release) · MIT</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <img class="shot" src="screenshot.png" alt="DupeScope main window: duplicate sets, reclaimable bytes, keep/delete preview">
+
+  <div class="grid">
+    <div class="card">
+      <h3>Byte-exact, not “similar”</h3>
+      <p>BLAKE2b over real file content. No filename guessing, no fuzzy image matching that
+         eats the wrong photo.</p>
+    </div>
+    <div class="card">
+      <h3>Recycle Bin by default</h3>
+      <p>Every delete is undoable from Explorer. Permanent deletion is a separate, explicit flag.</p>
+    </div>
+    <div class="card">
+      <h3>One keeper per set, previewed</h3>
+      <p>Rules pick the survivor — newest, oldest, shortest path — and you see the outcome before confirming.</p>
+    </div>
+    <div class="card">
+      <h3>Scriptable</h3>
+      <p>Stable JSON report and a CSV audit trail, so cron and Task Scheduler can use it.</p>
+    </div>
+  </div>
+
+  <h2>Measured, not marketed</h2>
+  <table>
+    <thead>
+      <tr><th>Target</th><th class="num">Files</th><th class="num">Size</th><th class="num">Time</th><th class="num">Reclaimable</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Synthetic corpus (32 KB files)</td><td class="num">6,500</td><td class="num">203 MB</td><td class="num">2.9 s</td><td class="num">46.10 MB</td></tr>
+      <tr><td>Documents workspace</td><td class="num">11,162</td><td class="num">3.5 GB</td><td class="num">11.0 s</td><td class="num">31.6 MB</td></tr>
+      <tr><td>C:\Windows\System32</td><td class="num">14,262</td><td class="num">7.9 GB</td><td class="num">45.0 s</td><td class="num">805.7 MB</td></tr>
+      <tr><td>C:\Program Files</td><td class="num">16,479</td><td class="num">8.1 GB</td><td class="num">81.3 s</td><td class="num">345.2 MB</td></tr>
+    </tbody>
+  </table>
+  <p class="meta">i5-10210U · 24 GB RAM · NVMe SSD · Windows 10 19045 · warm cache · default settings</p>
+
+  <h2>Three commands, if you prefer a terminal</h2>
+  <pre>DupeScope.exe --cli scan "D:\Photos" --json report.json
+DupeScope.exe --cli scan "D:\Photos" --keep keep-newest --csv plan.csv
+DupeScope.exe --cli scan "D:\Photos" --keep keep-newest --apply --yes</pre>
+
+  <p><span class="danger">Safety:</span> the third command is the only one that touches files, it
+     asks for confirmation unless you pass <code>--yes</code>, and it moves deletions to the
+     Recycle Bin. <code>--permanent</code> is opt-in.</p>
+
+  <h2>What it doesn’t do</h2>
+  <div class="grid">
+    <div class="card"><h3>No similar-image matching</h3><p>Other tools do that well. This one only claims what it can prove byte-for-byte.</p></div>
+    <div class="card"><h3>No background agent</h3><p>Nothing runs unless you start it. No service, no scheduled task, no tray icon.</p></div>
+    <div class="card"><h3>No network code</h3><p>No telemetry, no update check, no analytics backend. Grep the source.</p></div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>DupeScope is MIT-licensed. Built with Python stdlib + tkinter, packaged with PyInstaller.
+     Source, issue tracker and releases: <a href="https://github.com/Gbot9/DupeScope">github.com/Gbot9/DupeScope</a>.</p>
+</footer>
+</body>
+</html>

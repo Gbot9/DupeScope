@@ -1,0 +1,46 @@
+{
+  "name": "DupeScope",
+  "slug": "dupescope",
+  "repo": "DupeScope",
+  "version": "1.0.1",
+  "tagline": "Find duplicate files in seconds. Keep one copy. Reclaim the space.",
+  "description": "Free portable Windows duplicate-file finder: byte-exact matching, Recycle Bin safety, JSON/CSV reports, no installer and no telemetry.",
+  "homepage": "",
+  "license": "MIT",
+  "platform": "Windows 10/11 x64",
+  "author": "Gbot9",
+  "topics": [
+    "duplicate-files",
+    "disk-space",
+    "disk-cleanup",
+    "windows",
+    "windows-11",
+    "cli",
+    "tkinter",
+    "portable",
+    "file-management",
+    "storage-tools"
+  ],
+  "keywords": [
+    "duplicate file finder windows",
+    "find duplicate photos",
+    "free disk cleaner",
+    "reclaim disk space",
+    "duplicate file remover portable",
+    "dupeGuru alternative",
+    "Czkawka alternative",
+    "command line duplicate finder"
+  ],
+  "assets": {
+    "exe": "dist/DupeScope.exe",
+    "zip": "dist/DupeScope-1.0.1-win64.zip",
+    "sums": "dist/SHA256SUMS.txt",
+    "screenshot": "docs/screenshot.png"
+  },
+  "launch": {
+    "hn_title": "Show HN: DupeScope - a 9 MB portable duplicate-file finder for Windows",
+    "reddit_subreddits": ["r/software", "r/Windows11", "r/DataHoarder", "r/opensource"],
+    "product_hunt_tagline": "Find duplicate files in seconds, delete to the Recycle Bin, undo if you regret it",
+    "x_hook": "Your Downloads folder is 40% the same file. DupeScope finds every byte-identical copy in seconds - free, 9 MB, no installer."
+  }
+}
