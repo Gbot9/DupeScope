@@ -140,3 +140,20 @@ Write-Host "next:" -ForegroundColor DarkGray
 Write-Host "  cd `"$dest`"" -ForegroundColor DarkGray
 Write-Host "  python assets\make_icon.py ; .\build.ps1" -ForegroundColor DarkGray
 Write-Host "  .\automation\publish.ps1 -Visibility public" -ForegroundColor DarkGray
+
+# ---- the workflow inherits DupeScope's CLI smoke test; neutralise it for the new tool
+$wf = Join-Path $dest ".github\workflows\release.yml"
+if (Test-Path $wf) {
+    $w = Get-Content $wf -Raw
+    $w = $w -replace '(?ms)^      - name: Smoke test the artifact.*?(?=^      - name: Upload build artifacts)', @"
+      - name: Smoke test the artifact
+        shell: pwsh
+        run: |
+          # TODO: replace with a real CLI check once the tool has a CLI
+          `$exe = "dist\$Name.exe"
+          if (-not (Test-Path `$exe)) { throw "exe missing" }
+          & `$exe --version
+          if (`$LASTEXITCODE -ne 0) { throw "version check failed" }
+"@ + "`n"
+    Set-Content $wf $w -Encoding UTF8
+}
