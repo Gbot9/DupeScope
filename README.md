@@ -192,7 +192,7 @@ under `C:\` with `--min-size 0` will spend a long time in `WinSxS`.
 
 ---
 
-## Privacy
+**How are the screenshots made?**`n`n`docs/screenshot.png` is rendered straight from the running window with `PrintWindow` into an offscreen bitmap - it is never a screen capture, so it cannot contain anything but the app itself. Regenerate with `python assets\shot.py --exe --demo`; `tests/test_capture_safety.py` enforces that.`n`n## Privacy
 
 Local only. Your file names never leave the machine; there is no server to send them to.
 
